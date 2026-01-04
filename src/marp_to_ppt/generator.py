@@ -1,6 +1,7 @@
 """Generate PowerPoint presentations from parsed Marp content."""
 
 import re
+import subprocess
 from pathlib import Path
 
 from pptx import Presentation as PptxPresentation
@@ -30,6 +31,43 @@ def generate_pptx(
             _add_content_slide(prs, slide, use_default_font_size)
 
     prs.save(str(output_path))
+
+
+def generate_pdf(input_path: Path, output_path: Path) -> None:
+    """
+    Generate a PDF file from a Marp markdown file using Marp CLI.
+
+    Args:
+        input_path: Path to the Marp markdown file.
+        output_path: Path where the .pdf file will be saved.
+
+    Raises:
+        FileNotFoundError: If Marp CLI is not installed.
+        subprocess.CalledProcessError: If Marp CLI fails to generate PDF.
+    """
+    try:
+        # Check if marp CLI is available
+        subprocess.run(["marp", "--version"], capture_output=True, check=True)
+    except (FileNotFoundError, subprocess.CalledProcessError):
+        raise FileNotFoundError(
+            "Marp CLI is not installed. Please install it with: npm install -g @marp-team/marp-cli"
+        )
+
+    # Run marp to generate PDF
+    cmd = [
+        "marp",
+        str(input_path),
+        "-o",
+        str(output_path),
+        "--allow-local-files",
+    ]
+
+    try:
+        subprocess.run(cmd, check=True, capture_output=True, text=True)
+    except subprocess.CalledProcessError as e:
+        raise RuntimeError(
+            f"Failed to generate PDF with Marp: {e.stderr if e.stderr else e.stdout}"
+        )
 
 
 def _add_title_slide(prs: PptxPresentation, slide: Slide) -> None:

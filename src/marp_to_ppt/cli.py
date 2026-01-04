@@ -4,7 +4,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from .generator import generate_pptx
+from .generator import generate_pdf, generate_pptx
 from .parser import parse_marp_file
 
 
@@ -24,6 +24,11 @@ def main() -> None:
         "--use-default-font-size",
         action="store_true",
         help="Use PowerPoint's default font sizes instead of custom sizes",
+    )
+    parser.add_argument(
+        "--pdf",
+        action="store_true",
+        help="Generate PDF output in addition to PowerPoint",
     )
 
     args = parser.parse_args()
@@ -52,6 +57,12 @@ def main() -> None:
         generate_pptx(presentation, args.output, args.use_default_font_size)
 
         print(f"✓ Successfully created: {args.output}")
+
+        if args.pdf:
+            pdf_output = args.output.with_suffix(".pdf")
+            print(f"Generating PDF with {len(presentation.slides)} slides...")
+            generate_pdf(args.input, pdf_output)
+            print(f"✓ Successfully created: {pdf_output}")
 
     except Exception as e:
         print(f"Error: {e}", file=sys.stderr)

@@ -11,6 +11,7 @@ Marpマークダウンプレゼンテーションを編集可能なPowerPoint (.
 - シンプルな箇条書きに対応
 - デフォルトのPowerPointテンプレートを使用（編集しやすさを優先）
 - コマンドラインから簡単に実行可能
+- PDF出力にも対応（Marp CLI使用）
 
 ## インストール
 
@@ -64,6 +65,53 @@ uv sync
 uv run marp-to-ppt input.md output.pptx
 ```
 
+## PDF生成機能（オプション）
+
+このツールは、Marp CLIを使用してMarkdownファイルから直接PDFを生成することもできます。
+
+### Marp CLIのインストール
+
+PDF生成機能を使用するには、Marp CLIのインストールが必要です:
+
+**Node.js/npmを使用:**
+
+```bash
+npm install -g @marp-team/marp-cli
+```
+
+**Homebrewを使用（macOS）:**
+
+```bash
+brew install marp-cli
+```
+
+**インストール確認:**
+
+```bash
+marp --version
+```
+
+### PDF生成の使用例
+
+**グローバルインストール後:**
+
+```bash
+# PowerPointとPDFの両方を生成
+marp-to-ppt input.md --pdf
+
+# 出力ファイル名を指定してPDFも生成
+marp-to-ppt input.md output.pptx --pdf
+```
+
+**開発環境（uv sync後）:**
+
+```bash
+# PowerPointとPDFの両方を生成
+uv run marp-to-ppt input.md --pdf
+```
+
+生成されたPDFは、Marpのスタイリングを保持し、プレゼンテーション用に最適化されています。
+
 ## 使い方
 
 ### 基本的な使用方法
@@ -92,6 +140,7 @@ uv run marp-to-ppt input.md output.pptx --use-default-font-size
 ### オプション
 
 - `--use-default-font-size`: PowerPointのデフォルトフォントサイズを使用します。このオプションを指定すると、カスタムフォントサイズを設定せず、PowerPointのテンプレートのデフォルト設定が適用されます。編集時により柔軟にフォントサイズを調整したい場合に便利です。
+- `--pdf`: PowerPointファイルに加えて、PDFファイルも生成します。Marp CLIのインストールが必要です。
 
 ### サンプルファイルの変換
 
